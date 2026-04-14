@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UIL Regionals Predictor Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20260413" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero fade-up">
+        <div class="hero-headline">
+          <h1>2026 Regional Predictions</h1>
+          <p class="hero-lead">Model-based projections for likely regional outcomes by subject, conference, and region.</p>
+        </div>
+
+        <details class="hero-explainer" open>
+          <summary>How To Read These Predictions</summary>
+          <div class="explainer-grid">
+            <p><strong>Win %</strong> estimates the chance that competitor finishes 1st in this regional field.</p>
+            <p><strong>Top 3 %</strong> estimates the chance of finishing 1st-3rd.</p>
+            <p><strong>Exp Place</strong> is the average predicted finishing place across all simulations; lower is better.</p>
+            <p><strong>District Score</strong> is the latest observed score used as a current-form signal for this season.</p>
+          </div>
+        </details>
+
+        <div id="dataStatus" class="status-pill">Loading prediction data...</div>
+      </header>
+
+      <section id="predictionsPanel" class="panel fade-up delay-2">
+        <p class="guide-note">
+          Use filters to narrow subject/conference/region. Higher <em>Win %</em> means more likely champion; lower
+          <em>Exp Place</em> means stronger expected finish.
+        </p>
+        <div class="controls-grid">
+          <label>
+            Event Type
+            <select id="eventTypeFilter"></select>
+          </label>
+          <label>
+            Subject
+            <select id="subjectFilter"></select>
+          </label>
+          <label>
+            Conference
+            <select id="conferenceFilter"></select>
+          </label>
+          <label>
+            Region
+            <select id="regionFilter"></select>
+          </label>
+          <label>
+            Search Name/School
+            <input id="searchFilter" type="text" placeholder="Type a school or student" />
+          </label>
+          <label>
+            Max Rank Per Event
+            <input id="maxRankFilter" type="number" min="1" max="50" step="1" value="10" />
+          </label>
+          <button id="resetFiltersBtn" class="ghost-btn">Reset Filters</button>
+        </div>
+
+        <div id="predictionSummary" class="summary-row"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Subject</th>
+                <th>Conf</th>
+                <th>Region</th>
+                <th>Rank</th>
+                <th>Competitor</th>
+                <th>School</th>
+                <th>Win %</th>
+                <th>Top 3 %</th>
+                <th>Exp Place</th>
+                <th>District Score</th>
+              </tr>
+            </thead>
+            <tbody id="predictionsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js?v=20260413"></script>
+  </body>
+</html>
